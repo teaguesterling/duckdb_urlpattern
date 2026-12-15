@@ -1,6 +1,6 @@
 site_name: DuckDB URLPattern Extension
 site_description: WHATWG URLPattern API for DuckDB
-site_url: https://teaguesterling.github.io/duckdb_urlpattern
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://duckdb-urlpattern.readthedocs.io/en/latest/"]
 
 repo_name: duckdb_urlpattern
 repo_url: https://github.com/teaguesterling/duckdb_urlpattern
@@ -37,9 +37,22 @@ markdown_extensions:
   - toc:
       permalink: true
 
+plugins:
+  - search
+  - llmstxt:
+      full_output: llms-full.txt
+      sections:
+        Docs:
+          - "*.md"
+          - "**/*.md"
+
 nav:
   - Home: index.md
   - Installation: installation.md
   - Pattern Syntax: pattern-syntax.md
   - API Reference: api-reference.md
   - Examples: examples.md
+  - Recipes:
+    - recipes/index.md
+    - "Group web log requests by route": recipes/group-web-log-requests-by-route.md
+    - "Extract query parameters from a URL column": recipes/extract-query-parameters-from-urls.md
